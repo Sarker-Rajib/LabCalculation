@@ -13,7 +13,7 @@ Icon "Assets\LabCalculation.ico"
 UninstallIcon "Assets\LabCalculation.ico"
 
 !define APPNAME "LabCalculation"
-!define VERSION "1.0.0"
+!define VERSION "1.0.1"
 
 ; Installer pages
 !insertmacro MUI_PAGE_WELCOME
