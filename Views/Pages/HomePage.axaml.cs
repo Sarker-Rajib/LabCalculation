@@ -1,7 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Interactivity;
-using LabCalculation.Views.Pages;
+using Avalonia.Interactivity; 
 
 namespace LabCalculation.Views.Pages;
 
@@ -23,4 +22,12 @@ public partial class HomePage : UserControl
 
     private void AGRatio_Click(object? sender, PointerPressedEventArgs e)
         => GetMainWindow()?.AGRatio_Click(null, new RoutedEventArgs());
+
+    private void uACR_Click(object? sender, PointerPressedEventArgs e)
+        => GetMainWindow()?.ACR_Click(null, new RoutedEventArgs());
+
+    private void EGFR_Click(object? sender, PointerPressedEventArgs e)
+        => GetMainWindow()?.GFR_Click(null, new RoutedEventArgs());
+
+
 }
