@@ -40,13 +40,27 @@ public class UpdateService
             ? body.GetString() ?? ""
             : "";
 
-        if (!Version.TryParse(version, out var latest) ||
-            !Version.TryParse(UpdateConfig.CurrentVersion, out var current))
+       string currentVersionText =
+        
+        UpdateConfig.CurrentVersion.Trim();
+
+        version = version.Trim();
+
+        if (!Version.TryParse(version, out var latestVersion))
         {
-            throw new InvalidOperationException("Invalid version format.");
+            throw new InvalidOperationException(
+                $"Invalid GitHub release version: '{version}'. " +
+                "Use a tag such as v1.0.0.");
         }
 
-        if (latest <= current)
+        if (!Version.TryParse(currentVersionText, out var currentVersion))
+        {
+            throw new InvalidOperationException(
+                $"Invalid application version: '{currentVersionText}'. " +
+                "Use a version such as 1.0.0.");
+        }
+        
+        if (latestVersion <= currentVersion)
             return null;
 
         string downloadUrl = "";
