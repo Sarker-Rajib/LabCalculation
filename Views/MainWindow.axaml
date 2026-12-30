@@ -15,8 +15,10 @@
                 Padding="16,24">
 
             <DockPanel>
+                
+                
                 <StackPanel DockPanel.Dock="Top" Margin="8,0,8,28">
-                    <TextBlock Text="LabCalculation"
+                    <TextBlock Text="Lab Calculation"
                                FontSize="22"
                                FontWeight="Bold"
                                Foreground="White"/>
@@ -24,16 +26,27 @@
                                FontSize="12"
                                Foreground="#64748B"
                                Margin="0,2,0,0"/>
-                </StackPanel>
 
-                <StackPanel Spacing="4">
-                    <Button Classes="sidebar" Click="Home_Click">
+                    <Button Classes="secondary"
+                        Content="Check for Updates"
+                        Click="CheckForUpdates_Click"
+                        Margin="0,16,0,0"
+                        HorizontalAlignment="Stretch"/>
+                    
+                    <Separator Margin="0,5"/>
+
+                     <Button Classes="sidebar" Click="Home_Click">
                         <StackPanel Orientation="Horizontal" Spacing="12">
                             <PathIcon Data="M12 3L2 12H5V21H10V15H14V21H19V12H22L12 3Z"
                                       Width="18" Height="18" Foreground="#94A3B8"/>
                             <TextBlock Text="Home" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
+                </StackPanel>
+
+                <StackPanel Spacing="4">
+                    
+                   
 
                     <Button Classes="sidebar" Click="LDL_Click">
                         <StackPanel Orientation="Horizontal" Spacing="12">
@@ -74,6 +87,7 @@
                             <TextBlock Text="eGFR" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
+                    
                 </StackPanel>
             </DockPanel>
         </Border>
