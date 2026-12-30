@@ -1,0 +1,22 @@
+# .NET build files
+bin/
+obj/
+
+# Published application
+publish/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+
+# User-specific files
+*.user
+*.suo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log

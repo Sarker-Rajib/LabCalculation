@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LabCalculation.Views.Pages.AGRatioPage">
+
+    <UserControl.Styles>
+        <!-- Form field style -->
+        <Style Selector="TextBox.modern">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="MinHeight" Value="42"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+        </Style>
+        <Style Selector="TextBox.modern:focus">
+            <Setter Property="BorderBrush" Value="#3B82F6"/>
+            <Setter Property="BorderThickness" Value="2"/>
+        </Style>
+
+        <!-- Field label style -->
+        <Style Selector="TextBlock.fieldLabel">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <!-- Primary button -->
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1D4ED8"/>
+        </Style>
+        <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1E40AF"/>
+        </Style>
+
+        <!-- Secondary button -->
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="720"
+                    HorizontalAlignment="Stretch"
+                    Margin="0"
+                    Spacing="24">
+
+            <!-- Page header -->
+            <StackPanel Spacing="4">
+                <TextBlock Text="A/G Ratio"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#0F172A"/>
+                <TextBlock Text="Albumin / Globulin Ratio calculator"
+                           FontSize="14"
+                           Foreground="#64748B"/>
+            </StackPanel>
+
+            <!-- Input card -->
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="28"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+
+                <StackPanel Spacing="18">
+
+                    <StackPanel>
+                        <TextBlock Classes="fieldLabel" Text="Total Protein (g/dL)"/>
+                        <TextBox x:Name="TotalProteinInput"
+                                 Classes="modern"
+                                 PlaceholderText="e.g. 7.2"/>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Classes="fieldLabel" Text="Albumin (g/dL)"/>
+                        <TextBox x:Name="AlbuminInput"
+                                 Classes="modern"
+                                 PlaceholderText="e.g. 4.1"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+                        <Button Grid.Column="0"
+                                Classes="primary"
+                                Content="Calculate"
+                                Click="Calculate_Click"/>
+                        <Button Grid.Column="1"
+                                Classes="secondary"
+                                Content="Clear"
+                                Click="Clear_Click"/>
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Result card -->
+            <Border Background="#F0FDF4"
+                    CornerRadius="12"
+                    Padding="24"
+                    BorderBrush="#BBF7D0"
+                    BorderThickness="1">
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock Text="A/G Ratio"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#15803D"/>
+                        <TextBlock Text="Globulin = Total Protein − Albumin"
+                                   FontSize="12"
+                                   Foreground="#4ADE80"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1"
+                               x:Name="ResultText"
+                               Text="-- : 1"
+                               FontSize="34"
+                               FontWeight="Bold"
+                               Foreground="#166534"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Error message -->
+            <Border x:Name="ErrorPanel"
+                    IsVisible="False"
+                    Background="#FEF2F2"
+                    CornerRadius="8"
+                    Padding="14"
+                    BorderBrush="#FECACA"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <PathIcon Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+                              Width="18" Height="18" Foreground="#DC2626"
+                              VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ErrorText"
+                               Foreground="#B91C1C"
+                               FontSize="13"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Formula info -->
+            <Border Background="#F8FAFC"
+                    CornerRadius="8"
+                    Padding="16"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Formula"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="#475569"/>
+                    <TextBlock Text="A/G Ratio = Albumin / (Total Protein − Albumin)"
+                               FontSize="13"
+                               Foreground="#64748B"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

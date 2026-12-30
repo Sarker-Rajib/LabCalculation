@@ -1,0 +1,111 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LabCalculation.Views.Pages.TIBCPage">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="720"
+                    HorizontalAlignment="Stretch"
+                    Spacing="24">
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="TIBC"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#0F172A"/>
+                <TextBlock Text="Total Iron-Binding Capacity calculator"
+                           FontSize="14"
+                           Foreground="#64748B"/>
+            </StackPanel>
+
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="28"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <StackPanel Spacing="18">
+
+                    <StackPanel>
+                        <TextBlock Classes="fieldLabel" Text="Serum Iron (µg/dL)"/>
+                        <TextBox x:Name="IronInput" Classes="modern" PlaceholderText="e.g. 90"/>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Classes="fieldLabel" Text="TIBC (µg/dL)"/>
+                        <TextBox x:Name="TIBCInput" Classes="modern" PlaceholderText="e.g. 350"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+                        <Button Grid.Column="0" Classes="primary" Content="Calculate" Click="Calculate_Click"/>
+                        <Button Grid.Column="1" Classes="secondary" Content="Clear" Click="Clear_Click"/>
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Result -->
+            <Border Background="#F0FDF4"
+                    CornerRadius="12"
+                    Padding="24"
+                    BorderBrush="#BBF7D0"
+                    BorderThickness="1">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock Text="TIBC Result"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#15803D"/>
+                        <TextBlock Text="Transferrin saturation"
+                                   FontSize="12"
+                                   Foreground="#4ADE80"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1"
+                               x:Name="ResultText"
+                               Text="-- µg/dL"
+                               FontSize="30"
+                               FontWeight="Bold"
+                               Foreground="#166534"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Error -->
+            <Border x:Name="ErrorPanel"
+                    IsVisible="False"
+                    Background="#FEF2F2"
+                    CornerRadius="8"
+                    Padding="14"
+                    BorderBrush="#FECACA"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <PathIcon Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+                              Width="18" Height="18"
+                              Foreground="#DC2626"
+                              VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ErrorText"
+                               Foreground="#B91C1C"
+                               FontSize="13"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Formula -->
+            <Border Background="#F8FAFC"
+                    CornerRadius="8"
+                    Padding="16"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Formula"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="#475569"/>
+                    <TextBlock Text="TIBC = Serum Iron + TIBC"
+                               FontSize="13"
+                               Foreground="#64748B"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

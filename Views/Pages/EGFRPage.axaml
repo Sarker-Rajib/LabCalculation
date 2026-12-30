@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="LabCalculation.Views.Pages.EGFRPage">
+
+    <ScrollViewer>
+        <StackPanel MaxWidth="720"
+                    HorizontalAlignment="Stretch"
+                    Spacing="24">
+
+            <!-- Header -->
+            <StackPanel Spacing="4">
+                <TextBlock Text="eGFR"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           Foreground="#0F172A"/>
+                <TextBlock Text="CKD-EPI 2021 · Race-free equation"
+                           FontSize="14"
+                           Foreground="#64748B"/>
+            </StackPanel>
+
+            <!-- Input card -->
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="28"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <StackPanel Spacing="18">
+
+                    <StackPanel>
+                        <TextBlock Classes="fieldLabel" Text="Serum Creatinine (mg/dL)"/>
+                        <TextBox x:Name="CreatinineMgInput"
+                                 Classes="modern"
+                                 PlaceholderText="e.g. 1.0"/>
+                    </StackPanel>
+
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Classes="fieldLabel" Text="Age (years)"/>
+                            <TextBox x:Name="AgeInput"
+                                     Classes="modern"
+                                     PlaceholderText="e.g. 50"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Classes="fieldLabel" Text="Sex"/>
+                            <ComboBox x:Name="SexInput"
+                                      SelectedIndex="0"
+                                      HorizontalAlignment="Stretch"
+                                      MinHeight="42"
+                                      CornerRadius="8">
+                                <ComboBoxItem Content="Male"/>
+                                <ComboBoxItem Content="Female"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,4,0,0">
+                        <Button Grid.Column="0" Classes="primary" Content="Calculate" Click="Calculate_Click"/>
+                        <Button Grid.Column="1" Classes="secondary" Content="Clear" Click="Clear_Click"/>
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Result card -->
+            <Border Background="#F0FDF4"
+                    CornerRadius="12"
+                    Padding="24"
+                    BorderBrush="#BBF7D0"
+                    BorderThickness="1">
+                <StackPanel Spacing="10">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                            <TextBlock Text="Estimated GFR"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="#15803D"/>
+                            <TextBlock Text="mL/min/1.73 m²"
+                                       FontSize="12"
+                                       Foreground="#4ADE80"/>
+                        </StackPanel>
+                        <TextBlock Grid.Column="1"
+                                   x:Name="EGFRResultText"
+                                   Text="--"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="#166534"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+
+                    <Border Background="White"
+                            CornerRadius="8"
+                            Padding="14"
+                            BorderBrush="#DCFCE7"
+                            BorderThickness="1">
+                        <StackPanel Spacing="4">
+                            <TextBlock x:Name="CategoryText"
+                                       Text="GFR Category: --"
+                                       FontSize="15"
+                                       FontWeight="Bold"
+                                       Foreground="#0F172A"/>
+                            <TextBlock x:Name="InterpretationText"
+                                       Text="Interpretation: --"
+                                       FontSize="13"
+                                       Foreground="#475569"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </Border>
+
+            <!-- Error panel -->
+            <Border x:Name="ErrorPanel"
+                    IsVisible="False"
+                    Background="#FEF2F2"
+                    CornerRadius="8"
+                    Padding="14"
+                    BorderBrush="#FECACA"
+                    BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <PathIcon Data="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"
+                              Width="18" Height="18"
+                              Foreground="#DC2626"
+                              VerticalAlignment="Center"/>
+                    <TextBlock x:Name="ErrorText"
+                               Foreground="#B91C1C"
+                               FontSize="13"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Formula -->
+            <Border Background="#F8FAFC"
+                    CornerRadius="8"
+                    Padding="16"
+                    BorderBrush="#E2E8F0"
+                    BorderThickness="1">
+                <StackPanel Spacing="6">
+                    <TextBlock Text="CKD-EPI 2021 Formula"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Foreground="#475569"/>
+                    <TextBlock Text="eGFR = 142 × min(Scr/κ, 1)^α × max(Scr/κ, 1)^−1.200 × 0.9938^Age × Female factor"
+                               FontSize="13"
+                               Foreground="#64748B"
+                               TextWrapping="Wrap"/>
+                    <TextBlock Text="κ: Male 0.9, Female 0.7   ·   α: Male −0.302, Female −0.241   ·   Female factor: 1.012 (Male 1.0)"
+                               FontSize="12"
+                               Foreground="#94A3B8"
+                               TextWrapping="Wrap"/>
+                    <TextBlock Text="Conversion: mg/dL = µmol/L ÷ 88.4"
+                               FontSize="12"
+                               Foreground="#94A3B8"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
